@@ -199,3 +199,23 @@ Focused criteria: default no-fixture fallback luminance PASS in test; GPU shader
 - Replay on that fixture showed a single first partition at 0/13 seconds and a complete 37-piece closet at 13/13 seconds, with `Saved · Revision 0` throughout. Pause and Replay reset were exercised on the preceding deployed build. The automated reveal fixture checks that every piece index is visited and the model is unchanged. This is a PASS for replay on the tested fixture; a frame-by-frame visual audit of every one of the 37 placements was not performed.
 - End Panel marker eligibility, add/select/delete with exact width restoration, Front View button, typed toolbar rename with preserved SVG/action and Reset, and Properties drag/reload/restore passed live on the preceding publication. The projection commit changed only the `iso` view mapping, focused test, and documentation.
 - Toe-kick contact at exactly 64 mm and shoe board/lip coordinates PASS automated geometric fixtures. Their live 3D/POV seam and appearance are NOT TESTED. End-panel fit across varied room shapes, full 3D collision/occlusion, and saved-model reload are NOT TESTED; do not infer those checks from this smoke run.
+
+
+## Panel material catalog candidate — 2026-11-30
+
+Candidate branch `work/material-catalogs-2026`; not released. Code candidate tested at `a181e7112cdf3431aeb4873c20b0a43eb46308d8`. GitHub Actions run `46364705274` completed `npm test`: 50/50 PASS, 0 FAIL. The branch preserves the Room Layout embedded payload exactly relative to the baseline. Browser interaction and save/reload of a new supplier finish remain unobserved, so this is not a release claim.
+
+| # | Gate | Result | Evidence / limitation |
+| --- | --- | --- | --- |
+| 1 | App preservation | PASS | Embedded `ROOM_B64` byte string matches `main`; existing 21 Tafisa keys and `L175-C` default remain valid; full automated suite 50/50. |
+| 2 | Geometry invariants | PASS | No geometry source intentionally changed; full existing geometry test suite remains green. Browser visual geometry not re-inspected because material metadata is the only model change. |
+| 3 | Section dimensions | PASS | Existing dimensional tests remain green; catalog patch does not alter section/run dimensional functions. |
+| 4 | Shared partitions | PASS | Existing partition tests remain green; no partition code changed. |
+| 5 | Clearances | PASS | Existing clearance/corner tests remain green; no clearance code changed. |
+| 6 | Corner ownership | PASS | Existing mirrored owner-depth/corner tests remain green; no corner code changed. |
+| 7 | Filler placement | PASS | Existing filler construction tests remain green; no filler code changed. |
+| 8 | 3D boundaries and visibility | NOT TESTED | Material hex source changes affect rendered appearance; no live browser orbit/POV visual inspection of the new supplier finishes was performed. |
+| 9 | Drawer bank behavior | PASS | Existing drawer-bank/system-32 tests remain green; no drawer code changed. |
+| 10 | Save and sync | NOT TESTED | Existing P-02/P-03 automated persistence test passes, but a Finsa/ARAUCO selection has not been interactively saved, reloaded, and reopened in a browser. |
+
+Release decision: **NOT RELEASED**. Required material UI/visual persistence smoke checks remain NOT TESTED.
