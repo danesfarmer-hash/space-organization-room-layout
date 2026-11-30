@@ -23,3 +23,18 @@ Use a disposable browser profile or record fixture; do not overwrite a customer'
 2. Activate End Panel, click an open start and end marker in Plan. Confirm each panel is a separate selectable part, outside its existing partition, with back flush and front 1 in beyond the partition front. Compare dimensions and finish. Delete first one, Undo, then delete both in reverse order; verify exact original run width and partitions. Try filler corners, perpendicular connected corners, adjacent runs, and wall-to-wall eligible ends. Save/reload and repeat selection/removal.
 3. Switch Front View and confirm the label in the view dock, title, and any door guidance. In Tools, rename a toolbar label, use the tool, reload, reset its label, and check the icon remains the same. Drag two Properties cards by headings, edit a field afterward, reload and check card order.
 4. Add a closet with over 20 visible construction pieces. Play Reveal, pause, then Replay. Count placement steps through the last shelf/drawer/door; no batch should appear at once after the earlier parts. Compare saved design before/after.
+
+
+## Panel material catalog candidate — browser smoke still required
+
+Use a disposable project. Do not overwrite a customer design.
+
+1. Open Closet Builder → Materials. Confirm the Closet / Cabinet Panels section shows manufacturer filter, search, catalog selector, and Apply as closet default without hiding the existing Room Surfaces controls.
+2. Filter Tafisa, search `M2066`, select Pioneer, apply as closet default, then select a run and a section and verify inheritance/override behavior.
+3. Filter ARAUCO, search `WF483`, select Kindred and apply to a run/section. Confirm the selected supplier/code/name remain visible and geometry does not change.
+4. Filter Finsa, search `716B`, select Roble Vela / Fado. Also search `010 Blanco Standard` and confirm Liso, Soft III, and Soft IV are separate selectable entries.
+5. Save the disposable closet, reload the browser, reopen the exact closet, and verify the selected ARAUCO/Finsa key persists. Switch Room Layout ↔ Closet Builder and confirm room geometry and wall/floor finishes are unchanged.
+6. Inspect Plan, Front View, 3D, and POV. Confirm new materials affect panel color only; no part moves, disappears, or changes dimensions. Record that new catalog colors are screen approximations rather than manufacturer texture maps.
+7. Repeat the material search/apply controls at 390 × 844 and 1440 × 900. Confirm the existing floating Materials window remains usable and no essential control is clipped.
+
+Current result: **NOT TESTED** in browser for this candidate.
