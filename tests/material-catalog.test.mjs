@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const index=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const match=index.match(/const CLOSET_B64="([^"]+)";/);
@@ -40,4 +41,11 @@ test('catalog source links and screen approximation disclosure are present',()=>
   assert.ok(closet.includes('https://prism.na.arauco.com/prism/'));
   assert.ok(closet.includes('https://www.finsa.com/en/material-selector'));
   assert.ok(closet.includes('Swatch colors are screen approximations'));
+});
+
+
+test('embedded Closet Builder scripts parse as JavaScript',()=>{
+  const scripts=[...closet.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+  assert.ok(scripts.length>0,'expected embedded scripts');
+  for(const [i,source] of scripts.entries())assert.doesNotThrow(()=>new vm.Script(source,{filename:'embedded-closet-'+i+'.js'}));
 });
