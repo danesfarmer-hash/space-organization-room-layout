@@ -224,3 +224,24 @@ Verification was updated in `docs/RELEASE_REPORT_2026-09-24.md` after browser pu
 The user subsequently authorized publication unless a critical error was found. Live verification found two issues: the owning side of a perpendicular filler was offered as an End Panel target, and a Properties card drag left the card highlighted without changing order. The first was corrected and checked on Pages at `e7356902142332f86e6eead6922757c6b0f31914`: only the two open ends remain. The second correction moves pointer tracking and release handling to the document so the drag can finish even after the pointer leaves its starting heading. Preserve the existing card order key and all property editors; verify the final drag on Pages before reporting PASS.
 
 The final drag persisted across reload on `38223069822d33d499da4897d209781ea087ee64`. Replay advanced through 37 pieces and completed, but the off-origin QA fixture's 3D SVG projected all parts outside the viewport even after Fit. The minimal projection correction subtracts the room center only for a room whose center is more than 100 inches from the origin on an axis; ordinary near-origin framing is preserved. This changes viewing coordinates only, never room or closet geometry. Verify the off-origin 3D rendering and replay after deployment.
+
+
+## Manufacturer material catalog import (2026-11-30)
+
+- Request and observable behavior: import the current Tafisa, ARAUCO Prism, and Finsa catalogs into Closet Builder. The existing closet/run/section material inheritance remains authoritative; the Materials tool adds a searchable large-format picker by manufacturer, collection, category, name, code, and texture. Picking a card applies it to Closet Default, Selected Run, or Selected Section and closes the picker. Existing Room Surface finishes remain accessible below the closet catalog.
+- Active repository / branch / commit / deployed entry: `danesfarmer-hash/space-organization-room-layout`; branch `work/material-library` from main `44c504bc5ad24cc302e6c57e69d416c95e81a2c1`; deployed owner remains `index.html` with embedded Closet Builder.
+- Affected files and components: `materials-catalog.js`; embedded Closet Builder payload in `index.html`; material picker UI; material code normalization; focused test. Standalone `closet-builder.html` is restored to its baseline because it is not the deployed owner.
+- Preserved behavior and user data: existing Tafisa codes such as `L175-C` resolve to the new canonical catalog IDs; blank run/section material values still inherit; existing Room Materials / Material Roulette, POV, Layout Shuffle, Build Reveal, lighting, geometry, pricing, and project records are preserved.
+- Governing rule IDs and any conflict: G-01–G-05, C-01–C-13, P-01–P-03. No geometry rule is changed. The former Tafisa-only finish list is broadened to manufacturer catalog data per the latest explicit user request.
+- Required dependency outside scope: official manufacturer source metadata is stored as catalog metadata. Exact photoreal texture bitmaps are not claimed for every item; rendering remains a screen approximation unless an official texture image is available.
+- Unresolved choice and smallest question, if any: none for the catalog import. Manufacturer-specific physical samples remain the final color/texture authority.
+- Test fixtures, independent expected values, and visual reference: catalog must contain all three manufacturers and at least 500 entries; Tafisa White remains the default; embedded advanced tools must remain present; searchable picker must be present; existing automated suite must remain green.
+- Deployment target and whether this task authorizes it: implementation is authorized. Merge/publication is blocked until required automated checks pass; browser interaction is reported separately if unavailable.
+
+| Criterion | Exact action and expected state/render/saved effect | Verification method | Result |
+| --- | --- | --- | --- |
+| AC-1 | Catalog contains Tafisa, ARAUCO, and Finsa and preserves a Tafisa White default. | `tests/material-library.test.mjs` | PENDING |
+| AC-2 | Materials opens a searchable/filterable large picker and applies to closet/run/section, closing after selection. | Static integration test + browser interaction | PENDING |
+| AC-3 | Existing legacy Tafisa saved codes resolve instead of being discarded. | Canonical-code integration + save/reload browser check | PENDING |
+| AC-4 | POV, Room Materials, Layout Shuffle, Build Reveal, and other advanced embedded tools remain present. | Static regression assertions + full test suite | PENDING |
+| AC-5 | No geometry or unrelated standalone module is changed. | diff review + full suite | PENDING |
