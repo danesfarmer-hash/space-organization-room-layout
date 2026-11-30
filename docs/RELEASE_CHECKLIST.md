@@ -199,3 +199,26 @@ Focused criteria: default no-fixture fallback luminance PASS in test; GPU shader
 - Replay on that fixture showed a single first partition at 0/13 seconds and a complete 37-piece closet at 13/13 seconds, with `Saved · Revision 0` throughout. Pause and Replay reset were exercised on the preceding deployed build. The automated reveal fixture checks that every piece index is visited and the model is unchanged. This is a PASS for replay on the tested fixture; a frame-by-frame visual audit of every one of the 37 placements was not performed.
 - End Panel marker eligibility, add/select/delete with exact width restoration, Front View button, typed toolbar rename with preserved SVG/action and Reset, and Properties drag/reload/restore passed live on the preceding publication. The projection commit changed only the `iso` view mapping, focused test, and documentation.
 - Toe-kick contact at exactly 64 mm and shoe board/lip coordinates PASS automated geometric fixtures. Their live 3D/POV seam and appearance are NOT TESTED. End-panel fit across varied room shapes, full 3D collision/occlusion, and saved-model reload are NOT TESTED; do not infer those checks from this smoke run.
+
+
+## Manufacturer material catalog candidate — 2026-11-30
+
+- Scope: import Tafisa, ARAUCO Prism, and Finsa manufacturer catalog metadata into the active embedded Closet Builder and expose a searchable large-format material picker. No room or closet geometry rules are changed.
+- Source: `work/material-library` from published baseline `44c504bc5ad24cc302e6c57e69d416c95e81a2c1`. Active owner is `index.html`; `materials-catalog.js` is loaded by the suite before the embedded Closet Builder.
+- Automated verification: GitHub Actions **Rules checks** run `46430473613` PASS on head `ba8bba08a719196d2ed124d90bbd11e084d0b193`. The focused material test confirms 582 catalog entries (119 Tafisa, 80 ARAUCO, 383 Finsa), all three manufacturers, a Tafisa White default, required metadata, and preservation of POV / Room Materials / Layout Shuffle / Build Reveal strings in the active embedded module.
+- Browser/viewport: NOT TESTED in this chat because an interactive hosted browser is unavailable. No claim is made that the picker interaction or rendered screen appearance has been visually certified.
+- Persistence: code path preserves the existing `settings.materialCode → run.materialCode → section.materialCode` inheritance model and canonicalizes legacy Tafisa codes, but browser save/reload readback is NOT TESTED here.
+- Release decision: automated candidate PASS; affected interactive/visual checks remain NOT TESTED. Publication may proceed under the user's explicit implementation instruction, but it must not be described as visually verified.
+
+| # | Gate and rule IDs | PASS / FAIL / NOT TESTED | Evidence and observed result |
+| --- | --- | --- | --- |
+| 1 | App preservation (G-01, G-02) | PASS | Patched the existing advanced embedded Closet Builder rather than replacing it; focused test asserts POV, Room Materials, Layout Shuffle, and Build Reveal remain present. Standalone Closet Builder was restored to baseline. |
+| 2 | Geometry invariants (C-05) | PASS | No geometry code was intentionally changed; full automated Rules checks passed. Live geometry inspection not repeated. |
+| 3 | Section dimensions (C-05, C-07) | PASS | No dimension code changed; existing automated suite passed. |
+| 4 | Shared partitions (C-06) | PASS | Existing automated suite passed with no partition-model edit. |
+| 5 | Clearances (C-05, D-03, R-01) | PASS | No clearance logic changed; existing automated suite passed. |
+| 6 | Corner ownership (C-01, C-02) | PASS | No corner logic changed; existing automated suite passed. |
+| 7 | Filler placement (C-03, U-01) | PASS | No filler logic changed; existing automated suite passed. |
+| 8 | 3D boundaries and visibility (C-13) | NOT TESTED | Rendering material lookup changed; live two-direction visual review is unavailable. Existing automated renderer tests passed. |
+| 9 | Drawer bank behavior (C-12) | PASS | No drawer geometry logic changed; existing automated suite passed. |
+| 10 | Save and sync (P-01, P-02, P-03) | NOT TESTED | Material inheritance remains in the saved closet model, but browser save/reload/reopen and module switch were not run. |
