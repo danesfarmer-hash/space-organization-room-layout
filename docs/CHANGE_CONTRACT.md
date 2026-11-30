@@ -240,8 +240,16 @@ The final drag persisted across reload on `38223069822d33d499da4897d209781ea087e
 
 | Criterion | Exact action and expected state/render/saved effect | Verification method | Result |
 | --- | --- | --- | --- |
-| MAT-1 | Existing `L175-C` and all prior Tafisa keys remain valid and render with the same fallback/default behavior. | Static catalog test + existing tests | PENDING |
-| MAT-2 | Tafisa, ARAUCO, and Finsa materials all exist in the panel catalog with unique stable internal keys and supplier metadata. | Focused catalog test | PENDING |
-| MAT-3 | Run/section/closet Properties accept any valid catalog key and reject/fallback unknown keys without changing geometry. | Focused test + browser smoke | PENDING |
-| MAT-4 | Materials window can filter/search the panel catalog and apply a selected finish as the closet default without changing room wall/floor finishes. | Browser smoke | PENDING |
-| MAT-5 | A selected new-supplier material survives save/reload/reopen of a disposable project. | Browser smoke | PENDING |
+| MAT-1 | Existing `L175-C` and all prior Tafisa keys remain valid and render with the same fallback/default behavior. | Static catalog test + existing tests | PASS — CI test 16 and targeted catalog evaluation preserve `L175-C`; 50/50 npm tests pass. |
+| MAT-2 | Tafisa, ARAUCO, and Finsa materials all exist in the panel catalog with unique stable internal keys and supplier metadata. | Focused catalog test | PASS — 536 entries: Tafisa 114, ARAUCO 89, Finsa 333; unique-key and metadata tests pass. |
+| MAT-3 | Run/section/closet Properties accept any valid catalog key and reject/fallback unknown keys without changing geometry. | Focused test + browser smoke | NOT TESTED — validators/options/fallback pass automated checks and all geometry tests remain green; live Properties interaction has not been exercised in a browser. |
+| MAT-4 | Materials window can filter/search the panel catalog and apply a selected finish as the closet default without changing room wall/floor finishes. | Browser smoke | NOT TESTED — source/UI presence test passes; browser filtering/apply interaction not exercised. |
+| MAT-5 | A selected new-supplier material survives save/reload/reopen of a disposable project. | Browser smoke | NOT TESTED — persistence path is unchanged and existing P-02/P-03 automated test passes, but a new-supplier selection has not been saved/reloaded interactively. |
+
+### Verification record — material catalog candidate
+
+- Candidate branch head tested: `a181e7112cdf3431aeb4873c20b0a43eb46308d8`.
+- Draft PR: #1, `Add Tafisa, ARAUCO and Finsa panel material catalogs`.
+- GitHub Actions Rules checks run `46364705274`: `npm test` PASS, 50 tests / 50 pass / 0 fail. Material-specific tests are #16–21.
+- Targeted embedded-payload evaluation: PASS for 536 total entries, 114 Tafisa / 89 ARAUCO / 333 Finsa, unique internal keys, supplier metadata, legacy `L175-C` fallback, Finsa multi-finish keys, manufacturer option groups, catalog UI controls, and unchanged `ROOM_B64` relative to `main`.
+- Browser/viewport interaction: NOT TESTED. No production deployment or merge was performed.
