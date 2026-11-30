@@ -199,3 +199,25 @@ Focused criteria: default no-fixture fallback luminance PASS in test; GPU shader
 - Replay on that fixture showed a single first partition at 0/13 seconds and a complete 37-piece closet at 13/13 seconds, with `Saved · Revision 0` throughout. Pause and Replay reset were exercised on the preceding deployed build. The automated reveal fixture checks that every piece index is visited and the model is unchanged. This is a PASS for replay on the tested fixture; a frame-by-frame visual audit of every one of the 37 placements was not performed.
 - End Panel marker eligibility, add/select/delete with exact width restoration, Front View button, typed toolbar rename with preserved SVG/action and Reset, and Properties drag/reload/restore passed live on the preceding publication. The projection commit changed only the `iso` view mapping, focused test, and documentation.
 - Toe-kick contact at exactly 64 mm and shoe board/lip coordinates PASS automated geometric fixtures. Their live 3D/POV seam and appearance are NOT TESTED. End-panel fit across varied room shapes, full 3D collision/occlusion, and saved-model reload are NOT TESTED; do not infer those checks from this smoke run.
+
+
+## Material catalog branch candidate — 2026-11-30 UTC
+
+- Branch: `work/material-catalog-library`; base: `44c504bc5ad24cc302e6c57e69d416c95e81a2c1`.
+- Scope: active `index.html` embedded Closet Builder material catalog only, plus focused tests/docs. No production deployment is authorized.
+- Catalog fixture: 590 rows — Tafisa 152, Arauco 80, Finsa 358.
+- Automated verification: GitHub Actions Rules checks run 55, `npm test` 49/49 PASS; embedded Closet Builder scripts parse with `vm.Script`. `ROOM_B64` unchanged versus base.
+- Browser/viewport: NOT TESTED on this unpublished branch. Exact manufacturer raster/PBR texture maps are not bundled; swatches are disclosed screen approximations.
+
+| # | Gate | Result | Evidence and limit |
+| --- | --- | --- | --- |
+| 1 | App preservation | PASS | Diff is limited to active `index.html` Closet payload, focused test, and docs; Room payload is byte-for-byte unchanged. Live visual comparison not run. |
+| 2 | Geometry invariants | PASS | Existing automated geometry/invariant suite remains green as part of 49/49 run; material code does not alter dimensions. |
+| 3 | Section dimensions | PASS | Existing dimension fixtures remain green; this change does not modify section math. |
+| 4 | Shared partitions | PASS | Existing shared-partition fixtures remain green; material selection only writes finish IDs. |
+| 5 | Clearances | PASS | Existing clearance fixtures remain green; no clearance code changed. |
+| 6 | Corner ownership | PASS | Existing corner ownership fixtures remain green; no corner code changed. |
+| 7 | Filler placement | PASS | Existing filler fixtures remain green; no filler geometry code changed. |
+| 8 | 3D boundaries and visibility | NOT TESTED | Embedded scripts parse and existing model fixtures pass, but no browser 3D/POV visual inspection was performed for new material choices. |
+| 9 | Drawer bank behavior | PASS | Existing drawer/system-32 fixtures remain green; material selection does not alter drawer geometry. |
+| 10 | Save and sync | NOT TESTED | Material selection uses the persisted `state.doc.settings/run/section.materialCode` path, but browser save/reload/module-switch behavior was not exercised on this branch. |
