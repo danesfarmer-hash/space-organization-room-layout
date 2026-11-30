@@ -224,3 +224,24 @@ Verification was updated in `docs/RELEASE_REPORT_2026-09-24.md` after browser pu
 The user subsequently authorized publication unless a critical error was found. Live verification found two issues: the owning side of a perpendicular filler was offered as an End Panel target, and a Properties card drag left the card highlighted without changing order. The first was corrected and checked on Pages at `e7356902142332f86e6eead6922757c6b0f31914`: only the two open ends remain. The second correction moves pointer tracking and release handling to the document so the drag can finish even after the pointer leaves its starting heading. Preserve the existing card order key and all property editors; verify the final drag on Pages before reporting PASS.
 
 The final drag persisted across reload on `38223069822d33d499da4897d209781ea087ee64`. Replay advanced through 37 pieces and completed, but the off-origin QA fixture's 3D SVG projected all parts outside the viewport even after Fit. The minimal projection correction subtracts the room center only for a room whose center is more than 100 inches from the origin on an axis; ordinary near-origin framing is preserved. This changes viewing coordinates only, never room or closet geometry. Verify the off-origin 3D rendering and replay after deployment.
+
+
+## Panel material catalog expansion — 2026-11-30
+
+- Request and observable behavior: Expand Closet Builder's cabinet/panel finish library from the existing limited Tafisa list to a consolidated manufacturer catalog for Tafisa, ARAUCO Prism TFL, and Finsa decorative surfaces. Existing projects using current Tafisa material codes must remain valid. Materials must be browsable by manufacturer and searchable by code/name/collection/texture without adding permanent toolbar clutter.
+- Active repository / branch / commit / deployed entry: `danesfarmer-hash/space-organization-room-layout`; work branch `work/material-catalogs-2026` created from `main` commit `44c504bc5ad24cc302e6c57e69d416c95e81a2c1`; deployed entry remains `index.html` on `main`. This task does not authorize deployment.
+- Affected files and components: active embedded Closet Builder payload in `index.html`; focused tests; this change contract. The standalone Room Layout, architectural geometry, AI layout logic, Project Library, and room wall/floor material system remain outside scope.
+- Preserved behavior and user data: preserve `TAFISA_DEFAULT='L175-C'`, every existing material code, inheritance order (section -> run -> closet), saved project materialCode fields, current rendering fallback, geometry, pricing, and unrelated toolbar/window behavior.
+- Governing rule IDs and any conflict: G-01, G-02, G-03, G-05, C-05, P-02, P-03. No geometry rule is intentionally changed.
+- Required dependency outside scope: manufacturer catalog data is sourced from official Tafisa, ARAUCO Prism, and Finsa current manufacturer resources. Screen colors remain approximations unless an official digital texture asset is actually embedded.
+- Unresolved choice and smallest question, if any: none required for metadata import. High-resolution full-sheet texture assets are intentionally separate from this metadata/catalog pass because official download/licensing/asset availability varies by manufacturer.
+- Test fixtures, independent expected values, and visual reference: existing Tafisa L175-C project; one ARAUCO selection; one Finsa selection; unknown-code fallback; duplicate-code uniqueness where a Finsa design exists in multiple finishes; manufacturer search/filter; save/reload persistence.
+- Deployment target and whether this task authorizes it: candidate branch only; no production deployment authorized.
+
+| Criterion | Exact action and expected state/render/saved effect | Verification method | Result |
+| --- | --- | --- | --- |
+| MAT-1 | Existing `L175-C` and all prior Tafisa keys remain valid and render with the same fallback/default behavior. | Static catalog test + existing tests | PENDING |
+| MAT-2 | Tafisa, ARAUCO, and Finsa materials all exist in the panel catalog with unique stable internal keys and supplier metadata. | Focused catalog test | PENDING |
+| MAT-3 | Run/section/closet Properties accept any valid catalog key and reject/fallback unknown keys without changing geometry. | Focused test + browser smoke | PENDING |
+| MAT-4 | Materials window can filter/search the panel catalog and apply a selected finish as the closet default without changing room wall/floor finishes. | Browser smoke | PENDING |
+| MAT-5 | A selected new-supplier material survives save/reload/reopen of a disposable project. | Browser smoke | PENDING |
