@@ -224,3 +224,41 @@ Verification was updated in `docs/RELEASE_REPORT_2026-09-24.md` after browser pu
 The user subsequently authorized publication unless a critical error was found. Live verification found two issues: the owning side of a perpendicular filler was offered as an End Panel target, and a Properties card drag left the card highlighted without changing order. The first was corrected and checked on Pages at `e7356902142332f86e6eead6922757c6b0f31914`: only the two open ends remain. The second correction moves pointer tracking and release handling to the document so the drag can finish even after the pointer leaves its starting heading. Preserve the existing card order key and all property editors; verify the final drag on Pages before reporting PASS.
 
 The final drag persisted across reload on `38223069822d33d499da4897d209781ea087ee64`. Replay advanced through 37 pieces and completed, but the off-origin QA fixture's 3D SVG projected all parts outside the viewport even after Fit. The minimal projection correction subtracts the room center only for a room whose center is more than 100 inches from the origin on an axis; ordinary near-origin framing is preserved. This changes viewing coordinates only, never room or closet geometry. Verify the off-origin 3D rendering and replay after deployment.
+
+
+## Tafisa + Arauco + Finsa material catalog library (2026-11-30)
+
+- Request and observable behavior: expand the existing Closet Builder finish system from its small Tafisa subset into a searchable manufacturer library containing Tafisa, Arauco Prism, and Finsa catalog metadata. Materials can be applied to the entire closet, selected run, or selected section. Existing room-wall/floor finishes remain accessible under the same Materials tool.
+- Active repository / branch / commit / deployed entry: `danesfarmer-hash/space-organization-room-layout`, branch `work/material-catalog-library`, based on `main` at `44c504bc5ad24cc302e6c57e69d416c95e81a2c1`. The active build owner is the embedded Closet Builder payload in `index.html`; the historical standalone `closet-builder.html` is intentionally not substituted for the active payload.
+- Affected files and components: `index.html` embedded Closet Builder; `tests/material-catalog.test.mjs`; this change contract. Room Layout payload is not intentionally changed.
+- Preserved behavior and user data: legacy Tafisa material codes remain valid; existing saved projects continue to resolve their material selection; run/section inheritance remains; room surfaces, project hierarchy, construction geometry, POV controls, drawers/doors, tools, and other unrelated UI remain outside this change.
+- Governing rule IDs and any conflict: G-01–G-05, O-01, P-02, P-03, C-05. No geometry rule is changed.
+- Required dependency outside scope: official raster/PBR texture files are not bundled by this change. Manufacturer code/name/collection/finish metadata is imported; swatches use clearly disclosed screen approximations rather than fabricated manufacturer colorimetry.
+- Unresolved choice and smallest question, if any: none required for metadata selection. Exact photoreal manufacturer texture maps can be added later when a licensed/stable texture asset source is selected.
+- Test fixtures, independent expected values, and visual reference: catalog fixture expects 590 imported rows: 152 Tafisa, 80 Arauco, 358 Finsa, with representative codes Tafisa M2061-Q Muse, Arauco WF468 Metro, and Finsa 325B Roble Calima.
+- Deployment target and whether this task authorizes it: branch candidate only. No merge to `main` or production publication is authorized by this task.
+
+| Criterion | Exact action and expected state/render/saved effect | Verification method | Result |
+| --- | --- | --- | --- |
+| MAT-1 | Materials opens a searchable/filterable catalog with Tafisa, Arauco, and Finsa entries. | Source regression + browser interaction | PENDING |
+| MAT-2 | Selecting a finish can target closet, selected run, or selected section and uses the existing saved `materialCode` path. | Source regression + save/reload browser check | PENDING |
+| MAT-3 | Existing Tafisa saved codes such as `L175-C` remain valid after migration/normalization. | Automated regression fixture | PENDING |
+| MAT-4 | Existing Room Materials wall/floor controls remain accessible and operate independently. | Browser interaction | PENDING |
+| MAT-5 | Room Layout embedded payload is unchanged by the material-library edit. | Compare `ROOM_B64` before/after | PENDING |
+| MAT-6 | Existing automated app regression suite remains green. | `npm test` | PENDING |
+| MAT-7 | Swatches are explicitly labeled as screen approximations; no exact manufacturer texture/color claim is made. | Source regression + UI inspection | PENDING |
+
+
+### Material catalog verification — 2026-11-30 UTC
+
+Candidate head before documentation-only result updates: `f1acfc725960acd75dd04a87b3adcdd397f3b5a0`. GitHub Actions Rules checks run 55 completed successfully. `npm test`: 49 tests, 49 pass, 0 fail. The new test also parses every embedded Closet Builder `<script>` with `vm.Script`. Comparison against baseline `44c504bc5ad24cc302e6c57e69d416c95e81a2c1` confirms the `ROOM_B64` payload is byte-for-byte unchanged. Browser/viewport interaction was not run for this unpublished branch.
+
+| Criterion | Result | Evidence / limit |
+| --- | --- | --- |
+| MAT-1 | NOT TESTED | Automated source regression confirms 590 searchable catalog rows and all filter controls exist; the unpublished Materials window was not clicked in a browser. |
+| MAT-2 | NOT TESTED | Source regression confirms closet/run/section scope handlers use the existing `materialCode` model path; browser save/reload was not exercised. |
+| MAT-3 | PASS | Automated regression confirms legacy Tafisa default/code handling remains present and valid. |
+| MAT-4 | NOT TESTED | Existing room wall/floor material controls remain in the Materials window source; live interaction was not exercised. |
+| MAT-5 | PASS | Baseline and candidate `ROOM_B64` strings compare equal. |
+| MAT-6 | PASS | GitHub Actions run 55: 49/49 tests passed, 0 failed. |
+| MAT-7 | PASS | Regression asserts source links and the explicit “Swatch colors are screen approximations” disclosure; no exact colorimetry claim is introduced. |
