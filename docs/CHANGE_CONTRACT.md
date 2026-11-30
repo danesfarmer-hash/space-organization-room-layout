@@ -247,3 +247,18 @@ The final drag persisted across reload on `38223069822d33d499da4897d209781ea087e
 | MAT-5 | Room Layout embedded payload is unchanged by the material-library edit. | Compare `ROOM_B64` before/after | PENDING |
 | MAT-6 | Existing automated app regression suite remains green. | `npm test` | PENDING |
 | MAT-7 | Swatches are explicitly labeled as screen approximations; no exact manufacturer texture/color claim is made. | Source regression + UI inspection | PENDING |
+
+
+### Material catalog verification — 2026-11-30 UTC
+
+Candidate head before documentation-only result updates: `f1acfc725960acd75dd04a87b3adcdd397f3b5a0`. GitHub Actions Rules checks run 55 completed successfully. `npm test`: 49 tests, 49 pass, 0 fail. The new test also parses every embedded Closet Builder `<script>` with `vm.Script`. Comparison against baseline `44c504bc5ad24cc302e6c57e69d416c95e81a2c1` confirms the `ROOM_B64` payload is byte-for-byte unchanged. Browser/viewport interaction was not run for this unpublished branch.
+
+| Criterion | Result | Evidence / limit |
+| --- | --- | --- |
+| MAT-1 | NOT TESTED | Automated source regression confirms 590 searchable catalog rows and all filter controls exist; the unpublished Materials window was not clicked in a browser. |
+| MAT-2 | NOT TESTED | Source regression confirms closet/run/section scope handlers use the existing `materialCode` model path; browser save/reload was not exercised. |
+| MAT-3 | PASS | Automated regression confirms legacy Tafisa default/code handling remains present and valid. |
+| MAT-4 | NOT TESTED | Existing room wall/floor material controls remain in the Materials window source; live interaction was not exercised. |
+| MAT-5 | PASS | Baseline and candidate `ROOM_B64` strings compare equal. |
+| MAT-6 | PASS | GitHub Actions run 55: 49/49 tests passed, 0 failed. |
+| MAT-7 | PASS | Regression asserts source links and the explicit “Swatch colors are screen approximations” disclosure; no exact colorimetry claim is introduced. |
